@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Geometry Learning</title>
+<style>
+body{font-family:Arial;margin:0;background:linear-gradient(to right,#e0f7fa,#fff);}
+header{background:#00695c;color:#fff;text-align:center;padding:15px;}
+nav{background:#004d40;text-align:center;padding:10px;}
+nav a{color:#fff;margin:0 15px;text-decoration:none;font-weight:bold;}
+section{padding:20px;}
+h2{color:#00695c;}
+canvas{border:2px solid #00695c;margin:10px;}
+.quiz button{margin:5px;padding:8px 12px;background:#00796b;color:#fff;border:none;cursor:pointer;}
+.quiz button:hover{background:#004d40;}
+footer{background:#004d40;color:#fff;text-align:center;padding:10px;}
+@media(max-width:600px){body{font-size:14px;}}
+</style>
+</head>
+<body>
+<header><h1>🌐 Interactive Geometry Learning</h1></header>
+<nav>
+<a href="#lines">Lines & Angles</a>
+<a href="#circles">Circles</a>
+<a href="#triangles">Triangles</a>
+<a href="#polygons">Polygons</a>
+<a href="#shapes3d">3D Shapes</a>
+<a href="#quiz">Quiz</a>
+</nav>
+
+<section id="lines">
+<h2>Lines & Angles</h2>
+<p><b>Concept:</b> A line extends infinitely. Angles form when lines meet.</p>
+<canvas id="lineCanvas" width="250" height="150"></canvas>
+<p><b>Formula:</b> Straight angle = 180°, Right angle = 90°.</p>
+<p><b>Application:</b> Road intersections, architectural designs.</p>
+</section>
+
+<section id="circles">
+<h2>Circles</h2>
+<p><b>Concept:</b> Points equidistant from a center.</p>
+<canvas id="circleCanvas" width="250" height="150"></canvas>
+<p><b>Formula:</b> Area = πr², Circumference = 2πr.</p>
+<p><b>Application:</b> Wheels, clocks, coins.</p>
+</section>
+
+<section id="triangles">
+<h2>Triangles</h2>
+<p><b>Concept:</b> 3 sides, sum of angles = 180°.</p>
+<canvas id="triangleCanvas" width="250" height="150"></canvas>
+<p><b>Formula:</b> Area = ½·base·height.</p>
+<p><b>Application:</b> Bridges, roof trusses.</p>
+</section>
+
+<section id="polygons">
+<h2>Polygons</h2>
+<p><b>Concept:</b> Closed figure with straight sides.</p>
+<canvas id="polygonCanvas" width="250" height="150"></canvas>
+<p><b>Formula:</b> Interior angle sum = (n-2)×180°.</p>
+<p><b>Application:</b> Tiles, honeycombs.</p>
+</section>
+
+<section id="shapes3d">
+<h2>3D Shapes</h2>
+<p><b>Concept:</b> Shapes with volume (cube, sphere, cylinder).</p>
+<canvas id="cubeCanvas" width="250" height="150"></canvas>
+<p><b>Formulas:</b> Cube V=a³, Sphere V=(4/3)πr³.</p>
+<p><b>Application:</b> Buildings, balls, cans.</p>
+</section>
+
+<section id="quiz" class="quiz">
+<h2>📝 Quiz</h2>
+<p>1. Real-life use of triangles?</p>
+<button onclick="checkAns(1,0)">Roof design</button>
+<button onclick="checkAns(1,1)">Coins</button>
+<p id="ans1"></p>
+
+<p>2. Area of circle with r=7?</p>
+<button onclick="checkAns(2,0)">154</button>
+<button onclick="checkAns(2,1)">44</button>
+<p id="ans2"></p>
+
+<p>3. Interior angle sum of hexagon?</p>
+<button onclick="checkAns(3,0)">720°</button>
+<button onclick="checkAns(3,1)">540°</button>
+<p id="ans3"></p>
+
+<p>4. Which 3D shape models a soda can?</p>
+<button onclick="checkAns(4,0)">Cylinder</button>
+<button onclick="checkAns(4,1)">Sphere</button>
+<p id="ans4"></p>
+</section>
+
+<footer><p>&copy; 2025 Geometry Learning Project</p></footer>
+
+<script>
+// Lines
+let l=document.getElementById("lineCanvas").getContext("2d");
+l.moveTo(20,75);l.lineTo(230,75);l.strokeStyle="#d32f2f";l.stroke();
+l.moveTo(125,10);l.lineTo(125,140);l.strokeStyle="#1976d2";l.stroke();
+
+// Circle
+let c=document.getElementById("circleCanvas").getContext("2d");
+c.beginPath();c.arc(125,75,50,0,2*Math.PI);c.strokeStyle="#388e3c";c.stroke();
+
+// Triangle
+let t=document.getElementById("triangleCanvas").getContext("2d");
+t.beginPath();t.moveTo(50,120);t.lineTo(200,120);t.lineTo(125,30);t.closePath();
+t.strokeStyle="#f57c00";t.stroke();
+
+// Polygon (Hexagon)
+let p=document.getElementById("polygonCanvas").getContext("2d");
+let cx=125,cy=75,r=60;p.beginPath();
+for(let i=0;i<6;i++){let ang=(i*2*Math.PI/6)-Math.PI/2;
+p.lineTo(cx+r*Math.cos(ang),cy+r*Math.sin(ang));}
+p.closePath();p.strokeStyle="#7b1fa2";p.stroke();
+
+// Cube illusion
+let q=document.getElementById("cubeCanvas").getContext("2d");
+q.strokeStyle="#000";q.strokeRect(50,50,60,60);
+q.strokeRect(80,80,60,60);
+q.moveTo(50,50);q.lineTo(80,80);
+q.moveTo(110,50);q.lineTo(140,80);
+q.moveTo(50,110);q.lineTo(80,140);
+q.moveTo(110,110);q.lineTo(140,140);
+q.stroke();
+
+// Quiz answers
+function checkAns(qno,opt){
+let correct=["Roof design","154","720°","Cylinder"];
+let ids=["ans1","ans2","ans3","ans4"];
+document.getElementById(ids[qno-1]).innerText=(opt==0?correct[qno-1]==correct[qno-1]:"Wrong")=="Wrong"?"Try again":"Correct!";
+}
+</script>
+</body>
+</html>
